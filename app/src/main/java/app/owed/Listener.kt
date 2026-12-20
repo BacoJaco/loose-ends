@@ -48,7 +48,7 @@ class Listener : NotificationListenerService() {
     }
 }
 
-/** Links that open the exact chat. Android does not let these be saved, so they last only while Owed is running. */
+/** Links that open the exact chat. Android does not let these be saved, so they last only while the app is running. */
 object ChatLinks {
     private val links = object : LinkedHashMap<String, PendingIntent>(64, 0.75f, true) {
         override fun removeEldestEntry(eldest: Map.Entry<String, PendingIntent>) = size > 300

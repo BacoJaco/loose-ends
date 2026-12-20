@@ -84,7 +84,7 @@ class MainActivity : ComponentActivity() {
             MaterialTheme(Colors, typography = Type) {
                 // Sets the typeface and color that plain Text uses.
                 Surface(color = Color.Black, contentColor = Bright) {
-                    ProvideTextStyle(Type.bodyLarge) { Owed(store) }
+                    ProvideTextStyle(Type.bodyLarge) { LooseEnds(store) }
                 }
             }
         }
@@ -92,7 +92,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun Owed(store: Store) {
+private fun LooseEnds(store: Store) {
     val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(Screen.INBOX) }
     var canRead by remember { mutableStateOf(context.canReadNotifications()) }
@@ -160,7 +160,7 @@ private fun Owed(store: Store) {
 private fun ReadAccessStep() {
     val context = LocalContext.current
     Step(
-        "Owed reads notifications from your five messaging apps and keeps them on this phone. It has no internet access.",
+        "Loose Ends reads notifications from your five messaging apps and keeps them on this phone. It has no internet access.",
         "Allow notification access",
     ) {
         val direct = Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(
@@ -189,7 +189,7 @@ private fun ReminderStep(onAnswer: () -> Unit) {
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
         )
     }
-    Step("Owed can remind you once an hour while someone is waiting.", "Allow reminders") {
+    Step("Loose Ends can remind you once an hour while someone is waiting.", "Allow reminders") {
         if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
         else context.startActivity(
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)

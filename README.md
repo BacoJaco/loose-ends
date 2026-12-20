@@ -1,4 +1,4 @@
-# Owed
+# Loose Ends
 
 Pools incoming messages from Google Messages, Instagram, Discord, Slack and LinkedIn into one list, longest-waiting first.
 Reads notifications only. No account, server or internet permission.
@@ -32,3 +32,5 @@ computer. Create a private signing key before sharing; changing it later means r
 Google Play limits `USE_EXACT_ALARM` to clock and calendar apps, so a Play release needs a looser reminder.
 
 The typeface is Saira, under the SIL Open Font License (`app/src/main/assets/saira_license.txt`).
+
+The app ID and package are still `app.owed`, the original name. Changing the ID would make Android treat updates as a different app.
