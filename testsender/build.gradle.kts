@@ -13,7 +13,11 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "test"
+        // A plain colored circle per stand-in app, so screenshots can tell them apart without using real logos.
+        val tiles = mapOf("com.discord" to "#6E7BD9", "com.Slack" to "#2E9E8F", "com.instagram.android" to "#D9894A", "com.linkedin.android" to "#5A8FC7")
+        resValue("color", "tile", tiles[applicationId] ?: "#888888")
     }
+    buildFeatures { resValues = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

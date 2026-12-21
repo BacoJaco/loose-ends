@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <application android:label="Fake sender" android:icon="@android:drawable/sym_action_chat">
+    <application android:label="Fake sender" android:icon="@drawable/tile">
         <activity android:name=".Screen" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
